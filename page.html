@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Papertrail · Primus attestation desk</title>
+<meta name="description" content="Check who signed a Primus attestation, when it was issued and whether it fits your policy.">
+<style>/*STYLE*/</style></head>
+<body><header><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-4-2-3 2-3-2-4 2zM8 8h8m-8 4h4m1 2 2 2 3-4"/></svg>Papertrail<small>attestation desk</small></div>
+<nav><a href="https://github.com/primus-labs/zktls-att-verification/tree/c5f99a42f6ab3a8913dabdcac360a2be6429e945/data">Sample source ↗</a><a href="https://github.com/zakazaka95/primus-papertrail">GitHub ↗</a></nav></header>
+<main><div class="intro"><div><div class="kicker">Primus &nbsp;/&nbsp; EVM signature lab</div><h1>Read the receipt.</h1><p>Check who signed a Primus attestation, when it was issued and whether it fits your policy.</p></div><span class="chip">Offline by design</span></div>
+<noscript>Enable JavaScript to use this workspace.</noscript>
+<div class="grid">
+<section class="card stack"><div class="line"><h2>Attestation</h2><small>EVM · one signer</small></div>
+<div class="row"><button id="full" aria-pressed="true">Full example</button><button id="part" aria-pressed="false">Partial example</button></div>
+<div id="drop"><label>Open local JSON<input id="file" type="file" accept="application/json,.json"></label>
+<p class="small">Or drop a public attestation here. Use the signed object only. Files stay in this tab. Maximum 1 MB.</p></div>
+<p id="sample" class="small">Examples use the digest and signature from Primus public fixtures. Local files are encoded from their signed fields.</p>
+<div class="split stack"><h2>Policy</h2>
+<label>Expected origin<input type="url" id="origin" value="https://x.com" autocomplete="off" spellcheck="false"></label>
+<label>Maximum age<select id="limit"><option value="1">1 hour</option><option value="24" selected>24 hours</option><option value="168">7 days</option><option value="720">30 days</option></select></label>
+<button id="clear">Clear attestation</button></div></section>
+<section><div role="alert" id="error"></div>
+<article id="slip" class="card stack" aria-live="polite">
+<div class="line"><span class="kicker" id="kind"></span><span class="stamp" id="verdict"></span></div>
+<div><h2 id="title"></h2><p id="summary"></p></div>
+<div id="checks"></div>
+<p class="small" id="scope"></p>
+<div class="actions"><button class="primary" id="download">Save verdict JSON ↓</button><button id="again">Recheck</button></div>
+</article>
+<div class="sub gap"><h3>What does a pass mean?</h3><p class="note">The production signer, origin and age all match. Applications still need to check the recipient, request, conditions and intended use. The saved verdict is only a local note.</p></div>
+</section></div>
+</main><footer><span>Independent community tool by zakazaka95. No network requests during verification. Exported verdicts omit all signed content.</span><a href="./Papertrail-Builder.pdf">Project brief ↓</a></footer>
+<!--APP--></body></html>
